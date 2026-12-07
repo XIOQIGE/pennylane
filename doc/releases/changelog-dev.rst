@@ -2803,10 +2803,6 @@ Internal changes ⚙️
 Documentation 📝
 ~~~~~~~~~~~~~~~~
 
-* Corrected operator examples and arguments, template work-wire requirements, Hamiltonian rotation
-  conventions, and finite-precision block-encoding claims.
-  `(#10694) <https://github.com/PennyLaneAI/pennylane/pull/10694>`__
-
 * The Using PennyLane2 and Development sections have been revamped to include updated information on
   fundamental parts of the PennyLane2 interface and new development standards.
   `(#10466) <https://github.com/PennyLaneAI/pennylane/pull/10466>`__
