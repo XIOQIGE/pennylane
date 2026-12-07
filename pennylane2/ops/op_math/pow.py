@@ -56,24 +56,14 @@ def pow(base, z=1, lazy=True) -> Operator:
 
     .. note::
 
-        This operator supports a batched base, a batched coefficient and a combination of both:
+        This operator supports a batched base with a scalar exponent:
 
-        >>> op = qp.pow(qp.RX([1, 2, 3], wires=0), z=4)
-        >>> qp.matrix(op).shape  # doctest: +SKIP
-        (3, 2, 2)
-        >>> op = qp.pow(qp.RX(1, wires=0), z=[1, 2, 3])
-        >>> qp.matrix(op).shape  # doctest: +SKIP
-        (3, 2, 2)
-        >>> op = qp.pow(qp.RX([1, 2, 3], wires=0), z=[4, 5, 6])
-        >>> qp.matrix(op).shape  # doctest: +SKIP
+        >>> import jax.numpy as jnp
+        >>> op = qp.pow(qp.RX(jnp.array([1.0, 2.0, 3.0]), wires=0), z=4)
+        >>> qp.matrix(op).shape
         (3, 2, 2)
 
-        But it doesn't support batching of operators:
-
-        >>> op = qp.pow([qp.RX(1, wires=0), qp.RX(2, wires=0)], z=4)
-        Traceback (most recent call last):
-            ...
-        AttributeError: 'list' object has no attribute 'name'
+        The exponent must be a scalar. Passing a sequence of operators as ``base`` is not supported.
 
     .. seealso:: :class:`~.Pow`, :meth:`~.Operator.pow`.
 
